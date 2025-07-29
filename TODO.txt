@@ -1,0 +1,18 @@
+Idea: implementar el juego Rubik's Race en el CPC.
+
+Clasico puzzle de deslizar piezas con los colores del cubo de Rubik.
+Tablero de 5x5 con 24 piezas. Se elige aleatoriamente una combinacion de
+3x3 pizas y hay que formar esa figura en el centro del tablero.
+
+Version 1 jugador: con tiempo o sin tiempo. Se acaba cuando logras
+formar la combinacion o te cansas y acabas o reinicias la partida.
+
+Version 2 jugadores: ¡conectar 2 CPC! ¿Como comunicarlos? Protocolo
+muy simple, tan solo hay que mandar al otro ordenador la pulsacion
+del jugador (arriba, abajo, izquierda o derecha). Ambas maquinas mantienen
+los dos tableros simultaneamente para detectar cuando uno de los dos gana.
+
+¿Como hacerlo? ¿Conectar IN y OUT de la conexion del casette? ¿Interfaz
+a puerto de expansion? Se podria usar el puerto de joystick como entrada, 
+¿pero cual seria la salida? ¿Expansion->Joystick? RETO
+
