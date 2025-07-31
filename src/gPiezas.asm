@@ -1,5 +1,5 @@
-; Data created with Img2CPC - (c) Retroworks - 2007-2015
-; Tile Pieza_0 - 14x28 pixels, 7x28 bytes.
+;; Data created with Img2CPC - (c) Retroworks - 2007-2017
+;; Tile Pieza_0 - 14x28 pixels, 7x28 bytes.
 Pieza_0:
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
@@ -30,7 +30,7 @@ DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 DEFB #00, #00, #00, #00, #00, #00, #00
 
-; Tile Pieza_1 - 14x28 pixels, 7x28 bytes.
+;; Tile Pieza_1 - 14x28 pixels, 7x28 bytes.
 Pieza_1:
 DEFB #c3, #c3, #c3, #c3, #c3, #c3, #d2
 DEFB #c3, #c3, #c3, #c3, #c3, #c3, #d2
@@ -61,7 +61,7 @@ DEFB #c3, #c3, #c3, #c3, #c3, #c3, #d2
 DEFB #f0, #f0, #f0, #f0, #f0, #f0, #f0
 DEFB #f0, #f0, #f0, #f0, #f0, #f0, #f0
 
-; Tile Pieza_2 - 14x28 pixels, 7x28 bytes.
+;; Tile Pieza_2 - 14x28 pixels, 7x28 bytes.
 Pieza_2:
 DEFB #0f, #0f, #0f, #0f, #0f, #0f, #1e
 DEFB #0f, #0f, #0f, #0f, #0f, #0f, #1e
@@ -92,7 +92,7 @@ DEFB #0f, #0f, #0f, #0f, #0f, #0f, #1e
 DEFB #3c, #3c, #3c, #3c, #3c, #3c, #3c
 DEFB #3c, #3c, #3c, #3c, #3c, #3c, #3c
 
-; Tile Pieza_3 - 14x28 pixels, 7x28 bytes.
+;; Tile Pieza_3 - 14x28 pixels, 7x28 bytes.
 Pieza_3:
 DEFB #30, #30, #30, #30, #30, #30, #64
 DEFB #30, #30, #30, #30, #30, #30, #64
@@ -123,7 +123,7 @@ DEFB #30, #30, #30, #30, #30, #30, #64
 DEFB #cc, #cc, #cc, #cc, #cc, #cc, #cc
 DEFB #cc, #cc, #cc, #cc, #cc, #cc, #cc
 
-; Tile Pieza_4 - 14x28 pixels, 7x28 bytes.
+;; Tile Pieza_4 - 14x28 pixels, 7x28 bytes.
 Pieza_4:
 DEFB #cf, #cf, #cf, #cf, #cf, #cf, #de
 DEFB #cf, #cf, #cf, #cf, #cf, #cf, #de
@@ -154,7 +154,7 @@ DEFB #cf, #cf, #cf, #cf, #cf, #cf, #de
 DEFB #fc, #fc, #fc, #fc, #fc, #fc, #fc
 DEFB #fc, #fc, #fc, #fc, #fc, #fc, #fc
 
-; Tile Pieza_5 - 14x28 pixels, 7x28 bytes.
+;; Tile Pieza_5 - 14x28 pixels, 7x28 bytes.
 Pieza_5:
 DEFB #0c, #0c, #0c, #0c, #0c, #0c, #48
 DEFB #0c, #0c, #0c, #0c, #0c, #0c, #48
@@ -185,7 +185,7 @@ DEFB #0c, #0c, #0c, #0c, #0c, #0c, #48
 DEFB #c0, #c0, #c0, #c0, #c0, #c0, #c0
 DEFB #c0, #c0, #c0, #c0, #c0, #c0, #c0
 
-; Tile Pieza_6 - 14x28 pixels, 7x28 bytes.
+;; Tile Pieza_6 - 14x28 pixels, 7x28 bytes.
 Pieza_6:
 DEFB #03, #03, #03, #03, #03, #03, #46
 DEFB #03, #03, #03, #03, #03, #03, #46

@@ -2,9 +2,9 @@ MEM_VIDEO            EQU #C000
 MEM_VIDEO_TAM        EQU #4000
 LINEAS_POR_PANTALLA  EQU 200
 
-; Dimensiones del tablero
-MAX_FILAS            EQU 6
-MAX_COLUMNAS         EQU 10
+; Posicion de la esquina superior izquierda del tablero
+; (alineada a caracter)
+POS_TABLERO          EQU #C0A8
 
 ; Colores de la paleta
 COLOR_BLACK          EQU #54  ; 0

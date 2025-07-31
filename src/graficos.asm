@@ -155,50 +155,28 @@ PintaBloque16_SiguienteLinea
 
 
 ; ***********************************************************
-; PintaBloque8: pinta un bloque de 8 pixels de ancho
+; PintaBloque14: pinta un bloque de 14 pixels de ancho 
 ; HL: destino en memoria de video
 ; DE: origen del sprite
-; A: altura del bloque (8 para tiles, 16 para sprites)
+; A: altura del bloque 
 ; Modifica: DE, BC, HL, A
 ; ***********************************************************
-PintaBloque8:
+PintaBloque14:
          ex DE, HL   ; HL origen del sprite, DE destino en pantalla
-         ldi         ; Copiamos los 8 pixels (4 bytes) de ancho
+         ldi         ; Copiamos los 14 pixels (7 bytes) de ancho
          ldi
          ldi
          ldi
-         ld BC, #7FC ; Primer pixel de la siguiente linea (#800 - 4 bytes) 
+         ldi
+         ldi
+         ldi         
+         ld BC, #7F9 ; Primer pixel de la siguiente linea (#800 - 7 bytes) 
          ex DE, HL   ; Ahora, destino en memoria de video en HL
          add HL, BC
-         jp NC, PintaBloque8_SiguienteLinea
+         jp NC, PintaBloque14_SiguienteLinea
          ld BC, #C050
          add HL, BC
-PintaBloque8_SiguienteLinea
+PintaBloque14_SiguienteLinea
          dec A
-         jp NZ, PintaBloque8
+         jp NZ, PintaBloque14
          ret   
-
-
-   
-; ***********************************************************
-; ColorFondo: establece el fondo de pantalla segun el 
-; numero de la pantalla actual sobre la lista COLORES_FONDO. 
-; A = indice sobre el array COLORES_FONDO
-; ***********************************************************
-ColorFondo:
-         ; Sacamos el color del fondo de la lista COLORES_FONDO
-         ; usando los 3 bits menos significativos de PANTALLA_NUM
-         and %00000111
-         ld HL, COLORES_FONDO
-         ld D, 0
-         ld E, A     ; Sumamos el indice (PANTALLA_NUM % 8)
-         add HL, DE 
-         ld D, 8  ; Usamos el pen 8 para el fondo
-         ld A, (HL)  ; Color seleccionado en A
-         ld E, A
-         call ColorPaleta
-         ; El color del borde debe coincidir con el fondo de pantalla
-         call ColorBorde
-         ; Borramos la pantalla con el color de fondo
-         ret
-

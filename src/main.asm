@@ -17,6 +17,12 @@ InicioCodigo:
    ld A, 0  
    call ModoPantalla
 
+   ; Fondo de pantalla azul oscuro
+   ld A, #c0
+   call LimpiaPantalla
+
+   call PintaFondoTablero
+   call PintaTablero
   
 IniciaJuego:
 
@@ -33,6 +39,7 @@ IniciaJuego:
 Loop: 
    jr Loop
 
+INCLUDE "tablero.asm"
 INCLUDE "gPiezas.asm"
 INCLUDE "interrupciones.asm"
 INCLUDE "graficos.asm"
