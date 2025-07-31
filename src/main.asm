@@ -23,6 +23,18 @@ InicioCodigo:
 
    call PintaFondoTablero
    call PintaTablero
+
+   call PintaMiniTablero
+
+   ld HL, #C460 + 56
+   ld BC, TEXTO_RETRO
+   call PintaTexto   
+   ld HL, #C550 + 56
+   ld BC, TEXTO_PARLA
+   call PintaTexto   
+   ld HL, #C640 + 58
+   ld BC, TEXTO_2026
+   call PintaTexto         
   
 IniciaJuego:
 
@@ -41,7 +53,11 @@ Loop:
 
 INCLUDE "teclado.asm"
 INCLUDE "tablero.asm"
+INCLUDE "texto.asm"
+INCLUDE "miniTablero.asm"
 INCLUDE "gPiezas.asm"
+INCLUDE "gMiniPiezas.asm"
+INCLUDE "gFuente.asm"
 INCLUDE "interrupciones.asm"
 INCLUDE "graficos.asm"
 INCLUDE "variables.asm"

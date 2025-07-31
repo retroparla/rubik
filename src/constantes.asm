@@ -3,8 +3,9 @@ MEM_VIDEO_TAM        EQU #4000
 LINEAS_POR_PANTALLA  EQU 200
 
 ; Posicion de la esquina superior izquierda del tablero
-; (alineada a caracter)
-POS_TABLERO          EQU #C0A8
+; y mini tablero (alineada a caracter)
+POS_TABLERO          EQU #C0A4
+POS_MINI_TABLERO     EQU #C0D4
 
 ; Colores de la paleta
 COLOR_BLACK          EQU #54  ; 0

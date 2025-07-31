@@ -4,9 +4,10 @@ PALETA="0,1,2,3,6,9,12,13,15,18,24,26"
 
 # Genera el asm correspondiente a las piezas del juego
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gPiezas -abn -bn Pieza -nt -h 28 -w 14 data/piezas.png
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gMiniPiezas -abn -bn MiniPieza -nt -h 16 -w 8 data/miniPiezas.png
 
 # # Genera el asm correspondiente a la fuente para letras y numeros
-#img2cpc -fwp $PALETA -of asm -m 0 -o src/gNumeros -abn -bn Numero -h 16 -w 8 data/numeros.png
+img2cpc -fwp $PALETA -of asm -m 0 -o src/gFuente -abn -bn Fuente -h 16 -w 8 data/fuente.png
 
 # # Genera el asm correspondiente a los enemigos
 # img2cpc -fwp $PALETA -of asm -m 0 -o src/gEnemigos -abn -bn Enemigo -nt -h 16 -w 8 data/enemigos.png

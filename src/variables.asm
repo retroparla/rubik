@@ -15,6 +15,7 @@ TECLAS_PULSADAS DB 0
 
 ; Direcciones de los sprites de las piezas
 TABLA_PIEZAS    DW Pieza_0, Pieza_1, Pieza_2, Pieza_3, Pieza_4, Pieza_5, Pieza_6
+TABLA_MINI_PIEZAS    DW MiniPieza_0, MiniPieza_1, MiniPieza_2, MiniPieza_3, MiniPieza_4, MiniPieza_5, MiniPieza_6
 
 ; Matriz con las piezas del tablero (5x5)
 ; 0 hueco, 1 verde, 2 amarilla, 3 roja
@@ -24,6 +25,12 @@ TABLERO  DB 0,1,2,3,4
          DB 4,5,6,1,2
          DB 3,4,5,6,1
          DB 2,3,4,5,6
+
+MINI_TABLERO DB 0,0,0,0,0
+             DB 0,3,3,4,0
+             DB 0,2,2,3,0
+             DB 0,5,4,1,0
+             DB 0,0,0,0,0         
 
 ; Casilla ocupada por el hueco
 HUECO DB 0
@@ -43,3 +50,15 @@ POS_CASILLAS DW POS_TABLERO + #2001, POS_TABLERO + #2009, POS_TABLERO + #2011, P
              DW POS_TABLERO + #2281, POS_TABLERO + #2289, POS_TABLERO + #2291, POS_TABLERO + #2299, POS_TABLERO + #22A1
              DW POS_TABLERO + #23C1, POS_TABLERO + #23C9, POS_TABLERO + #23D1, POS_TABLERO + #23D9, POS_TABLERO + #23E1
              DW POS_TABLERO + #2501, POS_TABLERO + #2509, POS_TABLERO + #2511, POS_TABLERO + #2519, POS_TABLERO + #2521                                       
+
+; Posiciones en la memoria de video de cada una de las 25 casillas del mini tablero
+POS_MINI_CASILLAS DW POS_MINI_TABLERO + 4, POS_MINI_TABLERO + 8, POS_MINI_TABLERO + 12, POS_MINI_TABLERO + 16, POS_MINI_TABLERO + 20
+                  DW POS_MINI_TABLERO + 4 + #A0, POS_MINI_TABLERO + 8 + #A0, POS_MINI_TABLERO + 12 + #A0, POS_MINI_TABLERO + 16 + #A0, POS_MINI_TABLERO + 20 + #A0
+                  DW POS_MINI_TABLERO + 4 + #140, POS_MINI_TABLERO + 8 + #140, POS_MINI_TABLERO + 12 + #140, POS_MINI_TABLERO + 16 + #140, POS_MINI_TABLERO + 20 + #140
+                  DW POS_MINI_TABLERO + 4 + #1E0, POS_MINI_TABLERO + 8 + #1E0, POS_MINI_TABLERO + 12 + #1E0, POS_MINI_TABLERO + 16 + #1E0, POS_MINI_TABLERO + 20 + #1E0
+                  DW POS_MINI_TABLERO + 4 + #280, POS_MINI_TABLERO + 8 + #280, POS_MINI_TABLERO + 12 + #280, POS_MINI_TABLERO + 16 + #280, POS_MINI_TABLERO + 20 + #280
+
+; Textos
+TEXTO_RETRO DB "RETRO", #FF
+TEXTO_PARLA DB "PARLA", #FF
+TEXTO_2026 DB 56,54,56,60,#FF

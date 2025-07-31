@@ -153,6 +153,30 @@ PintaBloque16_SiguienteLinea
          jp NZ, PintaBloque16
          ret   
 
+; ***********************************************************
+; PintaBloque8: pinta un bloque de 8 pixels de ancho
+; HL: destino en memoria de video
+; DE: origen del sprite
+; A: altura del bloque (8 para tiles, 16 para sprites)
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloque8:
+         ex DE, HL   ; HL origen del sprite, DE destino en pantalla
+         ldi         ; Copiamos los 8 pixels (4 bytes) de ancho
+         ldi
+         ldi
+         ldi
+         ld BC, #7FC ; Primer pixel de la siguiente linea (#800 - 4 bytes) 
+         ex DE, HL   ; Ahora, destino en memoria de video en HL
+         add HL, BC
+         jp NC, PintaBloque8_SiguienteLinea
+         ld BC, #C050
+         add HL, BC
+PintaBloque8_SiguienteLinea
+         dec A
+         jp NZ, PintaBloque8
+         ret   
+
 
 ; ***********************************************************
 ; PintaBloque14: pinta un bloque de 14 pixels de ancho 
