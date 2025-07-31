@@ -1,5 +1,5 @@
 ; ***********************************************************
-; Interrupcion 0: 
+; Interrupcion 0: repinta el ultimo movimiento
 ; ***********************************************************
 
 Interrupcion0:
@@ -14,6 +14,18 @@ Interrupcion0:
       
       ; ld A, COLOR_BRIGHT_YELLOW
       ; call ColorBorde
+
+      ; El flag de repintado esta a 1 si ha habido
+      ; un movimiento en el anterior frame
+      ld A, (REPINTA_FLAG)
+      cp 1
+      jr NZ, Interrupcion0_Fin
+
+      ; Hay que repintar las casillas HUECO y REPINTA_CASILLA
+      ld A, (HUECO)
+      call PintaPieza
+      ld A, (REPINTA_CASILLA)
+      call PintaPieza
       
 Interrupcion0_Fin:
 
@@ -25,7 +37,7 @@ Interrupcion0_Fin:
       reti
       
 ; ***********************************************************
-; Interrupcion 1: 
+; Interrupcion 1: lectura de teclado
 ; ***********************************************************
 
 Interrupcion1:
@@ -41,6 +53,13 @@ Interrupcion1:
       ; ld A, COLOR_BRIGHT_RED
       ; call ColorBorde
 
+      ; Reseteamos el flag de repintado
+      ld A, 0
+      ld (REPINTA_FLAG), A
+
+      ; Lee el teclado completo
+      call LeerTeclado
+
 Interrupcion1_Fin:      
 
       pop AF
@@ -51,7 +70,7 @@ Interrupcion1_Fin:
       reti
 
 ; ***********************************************************
-; Interrupcion 2:  
+; Interrupcion 2: comprueba las teclas pulsadas
 ; ***********************************************************
 
 Interrupcion2:
@@ -66,6 +85,60 @@ Interrupcion2:
       
       ; ld A, COLOR_BRIGHT_WHITE
       ; call ColorBorde
+
+      ld HL, TECLAS_PULSADAS
+      ld D, (HL)
+
+      ; Si sigue pulsada la misma tecla, ignorarla
+      ; para evitar repeticiones
+      ld A, (TECLA_PULSADA)
+      cp 0
+      jr Z, Interrupcion2_CompruebaTeclas ; No habia tecla pulsada antes
+      cp D
+      jr Z, Interrupcion2_Fin ; Sigue pulsada la misma tecla, fin      
+
+Interrupcion2_CompruebaTeclas:
+      ; Derecha?
+      bit KEY_RIGHT, D
+      jr Z, Interrupcion2_CompruebaIzquierda
+      call MueveDerecha
+      jr Interrupcion2_GuardaTecla
+
+Interrupcion2_CompruebaIzquierda:
+      ; Izquierda?
+      bit KEY_LEFT, D
+      jr Z, Interrupcion2_CompruebaArriba
+      call MueveIzquierda
+      jr Interrupcion2_GuardaTecla
+
+Interrupcion2_CompruebaArriba:
+      ; Arriba?
+      bit KEY_UP, D
+      jr Z, Interrupcion2_CompruebaAbajo
+      call MueveArriba
+      jr Interrupcion2_GuardaTecla
+
+Interrupcion2_CompruebaAbajo:
+      ; Abajo?
+      bit KEY_DOWN, D
+      jr Z, Interrupcion2_CompruebaEscape
+      call MueveAbajo
+      jr Interrupcion2_GuardaTecla
+
+Interrupcion2_CompruebaEscape:
+      ; ; ESC?
+      ; bit KEY_ESCAPE, D
+      ; jr Z, Interrupcion1_Fin
+      ; pop AF      ; Restauramos la pila y confirmamos salida
+      ; pop BC
+      ; pop DE
+      ; pop HL      
+      ; jp ReinciarJuego      
+
+Interrupcion2_GuardaTecla
+      ; Guardar la tecla pulsada antes de salir
+      ld A, D
+      ld (TECLA_PULSADA), A
 
 Interrupcion2_Fin:
 

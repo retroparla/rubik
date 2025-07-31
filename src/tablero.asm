@@ -62,7 +62,150 @@ PintaTablero_bucle:
    call PintaPieza
    pop AF
    dec A
-   cp 0
+   cp 255   
    jr NZ, PintaTablero_bucle
    ret
 
+
+; Comprueba si se puede hacer el movimiento y actualiza el tablero 
+; en caso afirmativo.
+MueveArriba:
+   ; Movimiento posible si el hueco no esta en 20, 21, 22, 23 o 24
+   ld A, (HUECO)
+   cp 20
+   ret Z
+   cp 21
+   ret Z
+   cp 22
+   ret Z
+   cp 23
+   ret Z
+   cp 24
+   ret Z
+
+   ; Guardamos la casilla donde estaba el hueco para repintarla
+   ld (REPINTA_CASILLA), A
+   ; El hueco se mueve hacia abajo
+   add A, 5
+   ld (HUECO), A
+   ; Intercambiamos los valores de las casillas
+   ld HL, TABLERO
+   ld B, 0
+   ld C, A
+   add HL, BC     ; Puntero a la casilla donde va a ir el hueco
+   ld A, (HL)     ; Guardamos el tipo de ficha que habia antes aqui
+   ld (HL), 0     ; Movemos el hueco a esta casilla
+   ld C, 5
+   scf            ; Set Carry Flag (pone C = 1)  (ChatGPT!)
+   ccf            ; Complement Carry Flag (invierte C → si estaba en 1, pasa a 0)   
+   sbc HL, BC     ; Resta tambien el bit de carry, asi que lo reseteamos antes
+   ld (HL), A     ; Y ponemos la pieza en donde antes estaba el hueco
+   ; Activamos el flag para repintar la casilla
+   ; y el hueco en la siguiente interrupcion.
+   ld A, 1
+   ld (REPINTA_FLAG), A
+   ret
+   ret
+
+MueveAbajo:
+   ; Movimiento posible si el hueco no esta en 0, 1, 2, 3 o 40
+   ld A, (HUECO)
+   cp 0
+   ret Z
+   cp 1
+   ret Z
+   cp 2
+   ret Z
+   cp 3
+   ret Z
+   cp 4
+   ret Z
+
+   ; Guardamos la casilla donde estaba el hueco para repintarla
+   ld (REPINTA_CASILLA), A
+   ; El hueco se mueve hacia arriba
+   sub 5
+   ld (HUECO), A
+   ; Intercambiamos los valores de las casillas
+   ld HL, TABLERO
+   ld B, 0
+   ld C, A
+   add HL, BC     ; Puntero a la casilla donde va a ir el hueco
+   ld A, (HL)     ; Guardamos el tipo de ficha que habia antes aqui
+   ld (HL), 0     ; Movemos el hueco a esta casilla
+   ld C, 5
+   add HL, BC     
+   ld (HL), A     ; Y ponemos la pieza en donde antes estaba el hueco
+   ; Activamos el flag para repintar la casilla
+   ; y el hueco en la siguiente interrupcion.
+   ld A, 1
+   ld (REPINTA_FLAG), A
+   ret
+
+MueveDerecha:
+   ; Movimiento posible si el hueco no esta en 0, 5, 10, 15 o 20
+   ld A, (HUECO)
+   cp 0
+   ret Z
+   cp 5
+   ret Z
+   cp 10
+   ret Z
+   cp 15
+   ret Z
+   cp 20
+   ret Z
+
+   ; Guardamos la casilla donde estaba el hueco para repintarla
+   ld (REPINTA_CASILLA), A
+   ; El hueco se mueve hacia la izquierda
+   dec A
+   ld (HUECO), A
+   ; Intercambiamos los valores de las casillas
+   ld HL, TABLERO
+   ld B, 0
+   ld C, A
+   add HL, BC     ; Puntero a la casilla donde va a ir el hueco
+   ld A, (HL)     ; Guardamos el tipo de ficha que habia antes aqui
+   ld (HL), 0     ; Movemos el hueco a esta casilla
+   inc HL      
+   ld (HL), A     ; Y ponemos la pieza en donde antes estaba el hueco
+   ; Activamos el flag para repintar la casilla
+   ; y el hueco en la siguiente interrupcion.
+   ld A, 1
+   ld (REPINTA_FLAG), A
+   ret
+
+MueveIzquierda:
+   ; Movimiento posible si el hueco no esta en 4, 9, 14, 19 o 24
+   ld A, (HUECO)
+   cp 4
+   ret Z
+   cp 9
+   ret Z
+   cp 14
+   ret Z
+   cp 19
+   ret Z
+   cp 24
+   ret Z
+   ; Guardamos la casilla donde estaba el hueco para repintarla
+   ld (REPINTA_CASILLA), A
+   ; El hueco se mueve hacia la derecha
+   inc A
+   ld (HUECO), A
+   ; Intercambiamos los valores de las casillas
+   ld HL, TABLERO
+   ld B, 0
+   ld C, A
+   add HL, BC     ; Puntero a la casilla donde va a ir el hueco
+   ld A, (HL)     ; Guardamos el tipo de ficha que habia antes aqui
+   ld (HL), 0     ; Movemos el hueco a esta casilla
+   dec HL      
+   ld (HL), A     ; Y ponemos la pieza en donde antes estaba el hueco
+   ; Activamos el flag para repintar la casilla
+   ; y el hueco en la siguiente interrupcion.
+   ld A, 1
+   ld (REPINTA_FLAG), A
+
+   ret

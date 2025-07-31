@@ -39,6 +39,7 @@ IniciaJuego:
 Loop: 
    jr Loop
 
+INCLUDE "teclado.asm"
 INCLUDE "tablero.asm"
 INCLUDE "gPiezas.asm"
 INCLUDE "interrupciones.asm"

@@ -25,6 +25,18 @@ TABLERO  DB 0,1,2,3,4
          DB 3,4,5,6,1
          DB 2,3,4,5,6
 
+; Casilla ocupada por el hueco
+HUECO DB 0
+
+; Flag de repintado si ha habido un movimiento
+REPINTA_FLAG DB 0
+
+; Casilla de la pieza que se ha movido 
+REPINTA_CASILLA DB 0
+
+; 0 si no hay tecla pulsada, 1 si hay tecla pulsada
+TECLA_PULSADA DB 0
+
 ; Posiciones en la memoria de video de cada una de las 25 casillas del tablero
 POS_CASILLAS DW POS_TABLERO + #2001, POS_TABLERO + #2009, POS_TABLERO + #2011, POS_TABLERO + #2019, POS_TABLERO + #2021
              DW POS_TABLERO + #2141, POS_TABLERO + #2149, POS_TABLERO + #2151, POS_TABLERO + #2159, POS_TABLERO + #2161
