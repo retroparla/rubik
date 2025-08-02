@@ -37,7 +37,7 @@ Interrupcion0_Fin:
       reti
       
 ; ***********************************************************
-; Interrupcion 1: lectura de teclado
+; Interrupcion 1: comprueba si se ha alcanzado la solucion
 ; ***********************************************************
 
 Interrupcion1:
@@ -53,12 +53,8 @@ Interrupcion1:
       ; ld A, COLOR_BRIGHT_RED
       ; call ColorBorde
 
-      ; Reseteamos el flag de repintado
-      ld A, 0
-      ld (REPINTA_FLAG), A
 
-      ; Lee el teclado completo
-      call LeerTeclado
+      call CompruebaTablero
 
 Interrupcion1_Fin:      
 
@@ -70,7 +66,7 @@ Interrupcion1_Fin:
       reti
 
 ; ***********************************************************
-; Interrupcion 2: comprueba las teclas pulsadas
+; Interrupcion 2: lee el teclado
 ; ***********************************************************
 
 Interrupcion2:
@@ -86,61 +82,12 @@ Interrupcion2:
       ; ld A, COLOR_BRIGHT_WHITE
       ; call ColorBorde
 
-      ld HL, TECLAS_PULSADAS
-      ld D, (HL)
+      ; Reseteamos el flag de repintado
+      ld A, 0
+      ld (REPINTA_FLAG), A
 
-      ; Si sigue pulsada la misma tecla, ignorarla
-      ; para evitar repeticiones
-      ld A, (TECLA_PULSADA)
-      cp 0
-      jr Z, Interrupcion2_CompruebaTeclas ; No habia tecla pulsada antes
-      cp D
-      jr Z, Interrupcion2_Fin ; Sigue pulsada la misma tecla, fin      
-
-Interrupcion2_CompruebaTeclas:
-      ; Derecha?
-      bit KEY_RIGHT, D
-      jr Z, Interrupcion2_CompruebaIzquierda
-      call MueveDerecha
-      jr Interrupcion2_GuardaTecla
-
-Interrupcion2_CompruebaIzquierda:
-      ; Izquierda?
-      bit KEY_LEFT, D
-      jr Z, Interrupcion2_CompruebaArriba
-      call MueveIzquierda
-      jr Interrupcion2_GuardaTecla
-
-Interrupcion2_CompruebaArriba:
-      ; Arriba?
-      bit KEY_UP, D
-      jr Z, Interrupcion2_CompruebaAbajo
-      call MueveArriba
-      jr Interrupcion2_GuardaTecla
-
-Interrupcion2_CompruebaAbajo:
-      ; Abajo?
-      bit KEY_DOWN, D
-      jr Z, Interrupcion2_CompruebaEscape
-      call MueveAbajo
-      jr Interrupcion2_GuardaTecla
-
-Interrupcion2_CompruebaEscape:
-      ; ; ESC?
-      ; bit KEY_ESCAPE, D
-      ; jr Z, Interrupcion1_Fin
-      ; pop AF      ; Restauramos la pila y confirmamos salida
-      ; pop BC
-      ; pop DE
-      ; pop HL      
-      ; jp ReinciarJuego      
-
-Interrupcion2_GuardaTecla
-      ; Guardar la tecla pulsada antes de salir
-      ld A, D
-      ld (TECLA_PULSADA), A
-
-Interrupcion2_Fin:
+      ; Lee el teclado completo
+      call LeerTeclado
 
       pop AF
       pop BC
@@ -166,7 +113,59 @@ Interrupcion3:
       ; ld A, COLOR_BRIGHT_GREEN
       ; call ColorBorde
 
+      ld HL, TECLAS_PULSADAS
+      ld D, (HL)
 
+      ; Si sigue pulsada la misma tecla, ignorarla
+      ; para evitar repeticiones
+      ld A, (TECLA_PULSADA)
+      cp 0
+      jr Z, Interrupcion3_CompruebaTeclas ; No habia tecla pulsada antes
+      cp D
+      jr Z, Interrupcion3_Fin ; Sigue pulsada la misma tecla, fin      
+
+Interrupcion3_CompruebaTeclas:
+      ; Derecha?
+      bit KEY_RIGHT, D
+      jr Z, Interrupcion3_CompruebaIzquierda
+      call MueveDerecha
+      jr Interrupcion3_GuardaTecla
+
+Interrupcion3_CompruebaIzquierda:
+      ; Izquierda?
+      bit KEY_LEFT, D
+      jr Z, Interrupcion3_CompruebaArriba
+      call MueveIzquierda
+      jr Interrupcion3_GuardaTecla
+
+Interrupcion3_CompruebaArriba:
+      ; Arriba?
+      bit KEY_UP, D
+      jr Z, Interrupcion3_CompruebaAbajo
+      call MueveArriba
+      jr Interrupcion3_GuardaTecla
+
+Interrupcion3_CompruebaAbajo:
+      ; Abajo?
+      bit KEY_DOWN, D
+      jr Z, Interrupcion3_CompruebaEscape
+      call MueveAbajo
+      jr Interrupcion3_GuardaTecla
+
+Interrupcion3_CompruebaEscape:
+      ; ; ESC?
+      ; bit KEY_ESCAPE, D
+      ; jr Z, Interrupcion1_Fin
+      ; pop AF      ; Restauramos la pila y confirmamos salida
+      ; pop BC
+      ; pop DE
+      ; pop HL      
+      ; jp ReinciarJuego      
+
+Interrupcion3_GuardaTecla
+      ; Guardar la tecla pulsada antes de salir
+      ld A, D
+      ld (TECLA_PULSADA), A
 
 Interrupcion3_Fin:
 

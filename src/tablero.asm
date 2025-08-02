@@ -209,3 +209,42 @@ MueveIzquierda:
    ld (REPINTA_FLAG), A
 
    ret
+
+
+; Comprueba si se ha llegado a la solucion
+CompruebaTablero:
+   ld IX, MINI_TABLERO
+   ld IY, TABLERO
+   ; Comprobamos cada una de las 3x3 casillas del centro
+   ld A, (IX+6)
+   cp (IY+6)
+   ret NZ
+   ld A, (IX+7)
+   cp (IY+7)
+   ret NZ   
+   ld A, (IX+8)
+   cp (IY+8)
+   ret NZ  
+   ld A, (IX+11)
+   cp (IY+11)
+   ret NZ   
+   ld A, (IX+12)
+   cp (IY+12)
+   ret NZ      
+   ld A, (IX+13)
+   cp (IY+13)
+   ret NZ          
+   ld A, (IX+16)
+   cp (IY+16)
+   ret NZ   
+   ld A, (IX+17)
+   cp (IY+17)
+   ret NZ  
+   ld A, (IX+18)
+   cp (IY+18)
+   ret NZ          
+
+   ld A, COLOR_BRIGHT_WHITE
+   call ColorBorde
+   
+   ret
