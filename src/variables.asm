@@ -30,7 +30,10 @@ MINI_TABLERO DB 0,0,0,0,0
              DB 0,3,3,4,0
              DB 0,2,2,3,0
              DB 0,5,4,1,0
-             DB 0,0,0,0,0         
+             DB 0,0,0,0,0    
+
+; Array 3x3 temporal usado al generar el patron aleatorio
+MINI_TABLERO_TEMP DB 0,0,0,0,0,0,0,0,0     
 
 ; Casilla ocupada por el hueco
 HUECO DB 0
@@ -40,6 +43,9 @@ REPINTA_FLAG DB 0
 
 ; Casilla de la pieza que se ha movido 
 REPINTA_CASILLA DB 0
+
+; 1 cuando el jugador soluciona el tablero
+FLAG_GANADOR DB 0
 
 ; 0 si no hay tecla pulsada, 1 si hay tecla pulsada
 TECLA_PULSADA DB 0
@@ -57,6 +63,10 @@ POS_MINI_CASILLAS DW POS_MINI_TABLERO + 4, POS_MINI_TABLERO + 8, POS_MINI_TABLER
                   DW POS_MINI_TABLERO + 4 + #140, POS_MINI_TABLERO + 8 + #140, POS_MINI_TABLERO + 12 + #140, POS_MINI_TABLERO + 16 + #140, POS_MINI_TABLERO + 20 + #140
                   DW POS_MINI_TABLERO + 4 + #1E0, POS_MINI_TABLERO + 8 + #1E0, POS_MINI_TABLERO + 12 + #1E0, POS_MINI_TABLERO + 16 + #1E0, POS_MINI_TABLERO + 20 + #1E0
                   DW POS_MINI_TABLERO + 4 + #280, POS_MINI_TABLERO + 8 + #280, POS_MINI_TABLERO + 12 + #280, POS_MINI_TABLERO + 16 + #280, POS_MINI_TABLERO + 20 + #280
+
+; Pila de piezas disponibles por cada tipo, utilizado para generar el patron aleatorio.
+; Ocho elementos porque generamos numeros aleatorios entre 0 y 7.
+PIEZAS_DISPONIBLES DB 0, 4, 4, 4, 4, 4, 4, 0
 
 ; Textos
 TEXTO_RETRO DB "RETRO", #FF

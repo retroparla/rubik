@@ -43,3 +43,84 @@ PintaMiniTablero_bucle:
    cp 255   
    jr NZ, PintaMiniTablero_bucle
    ret   
+
+; ***********************************************************
+; Random: A = numero aleatorio entre 0 y  255
+; ***********************************************************
+Random:
+      ld HL, (RANDSEED)
+      ld A, R
+      ld D, A
+      ld E, (HL)
+      add HL, DE
+      add A, L
+      xor H
+      ld (RANDSEED), HL
+      ret
+
+
+; Genera un patron aleatorio de 3x3 piezas.
+; No se pueden colocar mas de 4 piezas del mismo color.
+; Para eso usamos el array PIEZAS_DISPONIBLES
+; que nos dice cuantas piezas podemos colocar aun
+; de cada tipo. Empezamos con 4 piezas de cada tipo
+; y quitamos una cuando salga elegida. El array tiene 
+; 8 posiciones pero solo usamos de la 1 a la 6
+; correspondientes a los seis tipos de piezas.
+; Usamos un mini tablero temporal de 3x3 por facilidad de acceso
+GeneraPatronAleatorio:
+   ld DE, 0    ; Indice a las casilla del minitablero temporal
+   ; Reseteamos el array de piezas disponibles (4 por tipo)
+   ld A, 4
+   ld (PIEZAS_DISPONIBLES+1), A
+   ld (PIEZAS_DISPONIBLES+2), A
+   ld (PIEZAS_DISPONIBLES+3), A
+   ld (PIEZAS_DISPONIBLES+4), A
+   ld (PIEZAS_DISPONIBLES+5), A
+   ld (PIEZAS_DISPONIBLES+6), A
+GeneraPatronAleatorio_SacaPieza:
+   ; Generamos un numero aleatorio entre 0 y 7
+   push DE     ; Guardamos el indice al minitablero temporal
+   call Random
+   pop DE
+   and %00000111  
+   ; Comprobamos si quedan piezas disponibles de ese tipo
+   ; (0 y 7 van a fallar siempre porque no existe ese tipo)
+   ld HL, PIEZAS_DISPONIBLES
+   ld B, 0
+   ld C, A
+   add HL, BC
+   ld A, (HL)  ; A = numero de piezas disponibles de ese tipo
+   cp 0        ; Quedan piezas de ese color?
+   jr Z, GeneraPatronAleatorio_SacaPieza ; No hay piezas, prueba otra vez
+   dec A       ; Hay piezas disponibles de ese tipo. Cogemos una.
+   ld (HL), A  ; Actualizamos las piezas disponibles de ese tipo (una menos)
+   ; Colocamos la pieza en la casilla del mini tablero temporal
+   ld HL, MINI_TABLERO_TEMP
+   add HL, DE  ; HL -> casilla del minitablero temporal
+   ld (HL), C  ; Colocamos la pieza en la casilla
+   inc E       ; Apuntamos a la siguiente casilla del tablero
+   ld A, E
+   cp 9        ; Hemos terminado de colocar todas las piezas
+   jr NZ, GeneraPatronAleatorio_SacaPieza
+   ; Copiamos del mini tablero temporal 3x3 al mini tablero 5x5
+   ld IX, MINI_TABLERO
+   ld A, (MINI_TABLERO_TEMP)
+   ld (IX+6), A
+   ld A, (MINI_TABLERO_TEMP+1)
+   ld (IX+7), A
+   ld A, (MINI_TABLERO_TEMP+2)
+   ld (IX+8), A
+   ld A, (MINI_TABLERO_TEMP+3)
+   ld (IX+11), A
+   ld A, (MINI_TABLERO_TEMP+4)
+   ld (IX+12), A
+   ld A, (MINI_TABLERO_TEMP+5)
+   ld (IX+13), A
+   ld A, (MINI_TABLERO_TEMP+6)
+   ld (IX+16), A
+   ld A, (MINI_TABLERO_TEMP+7)
+   ld (IX+17), A
+   ld A, (MINI_TABLERO_TEMP+8)
+   ld (IX+18), A
+   ret

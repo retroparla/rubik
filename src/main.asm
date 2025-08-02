@@ -17,14 +17,12 @@ InicioCodigo:
    ld A, 0  
    call ModoPantalla
 
+
    ; Fondo de pantalla azul oscuro
    ld A, #c0
    call LimpiaPantalla
-
-   call PintaFondoTablero
-   call PintaTablero
-
-   call PintaMiniTablero
+   ld A, COLOR_BLUE
+   call ColorBorde
 
    ld HL, #C460 + 56
    ld BC, TEXTO_RETRO
@@ -34,10 +32,27 @@ InicioCodigo:
    call PintaTexto   
    ld HL, #C640 + 58
    ld BC, TEXTO_2026
-   call PintaTexto         
-  
+   call PintaTexto      
+
+   call PintaFondoTablero
+   call PintaTablero
+
 IniciaJuego:
 
+
+
+   ld B, 30
+TEST_LOOP:
+   push BC
+   call GeneraPatronAleatorio
+   call PintaMiniTablero
+   ld BC, #1000
+   call Retardo
+   pop BC
+   djnz TEST_LOOP
+
+   
+  
    ; Instalamos nuestra rutina de servicio de interrupciones
    ; justo después del VSync
    di 
@@ -48,8 +63,18 @@ IniciaJuego:
    ld (#39), HL      ; 0038 JP Int0
    ei    ; Restaura interrupciones
 
+   ; Resetea el flag de juego terminado
+   ld HL, FLAG_GANADOR
+   ld (HL), 0
+
 Loop: 
-   jr Loop
+   ld A, (FLAG_GANADOR)
+   cp 1
+   jr NZ, Loop
+
+   ; Ganador!
+   call JuegoTerminado
+   jr IniciaJuego
 
 INCLUDE "teclado.asm"
 INCLUDE "tablero.asm"

@@ -213,38 +213,83 @@ MueveIzquierda:
 
 ; Comprueba si se ha llegado a la solucion
 CompruebaTablero:
-   ld IX, MINI_TABLERO
    ld IY, TABLERO
    ; Comprobamos cada una de las 3x3 casillas del centro
-   ld A, (IX+6)
+   ld A, (MINI_TABLERO+6)
    cp (IY+6)
    ret NZ
-   ld A, (IX+7)
+   ld A, (MINI_TABLERO+7)
    cp (IY+7)
    ret NZ   
-   ld A, (IX+8)
+   ld A, (MINI_TABLERO+8)
    cp (IY+8)
    ret NZ  
-   ld A, (IX+11)
+   ld A, (MINI_TABLERO+11)
    cp (IY+11)
    ret NZ   
-   ld A, (IX+12)
+   ld A, (MINI_TABLERO+12)
    cp (IY+12)
    ret NZ      
-   ld A, (IX+13)
+   ld A, (MINI_TABLERO+13)
    cp (IY+13)
    ret NZ          
-   ld A, (IX+16)
+   ld A, (MINI_TABLERO+16)
    cp (IY+16)
    ret NZ   
-   ld A, (IX+17)
+   ld A, (MINI_TABLERO+17)
    cp (IY+17)
    ret NZ  
-   ld A, (IX+18)
+   ld A, (MINI_TABLERO+18)
    cp (IY+18)
    ret NZ          
 
+   ; Ganador!
+   ld HL, FLAG_GANADOR
+   ld (HL), 1
+   
+   ret
+
+
+; Rutina para mostrar que el tablero se ha completado
+JuegoTerminado:
+
+   ld A, COLOR_BRIGHT_BLUE
+   call ColorBorde
+   ld BC, #FFFF
+   call Retardo
+   ld A, COLOR_BRIGHT_RED
+   call ColorBorde
+   ld BC, #FFFF
+   call Retardo
+   ld A, COLOR_BRIGHT_GREEN
+   call ColorBorde
+   ld BC, #FFFF
+   call Retardo
    ld A, COLOR_BRIGHT_WHITE
    call ColorBorde
-   
+   ld BC, #FFFF
+   call Retardo
+   ld A, COLOR_BRIGHT_YELLOW
+   call ColorBorde
+   ld BC, #FFFF
+   call Retardo
+   ld A, COLOR_ORANGE
+   call ColorBorde
+   ld BC, #FFFF
+   call Retardo
+   ld A, COLOR_BLUE
+   call ColorBorde
+   ld BC, #FFFF
+   call Retardo
+   ret
+
+; Bucle BC veces para retardos
+Retardo:
+   dec BC
+   ld A, B
+   cp 0
+   jr NZ, Retardo
+   ld A, C
+   cp 0
+   jr NZ, Retardo
    ret
