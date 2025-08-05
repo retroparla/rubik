@@ -1,6 +1,7 @@
 ; Muestra una cadena de texto terminada en #FF
 ; HL: posicion de memoria de video donde se muestra
 ; BC: puntero al inicio de la cadena
+; DE: puntero al tileset de la fuente a usar
 PintaTexto:
    ld A, (BC)     ; Letra en BC
    cp #FF
@@ -8,11 +9,12 @@ PintaTexto:
 
    sub 54
 
+   push DE
    push BC
    push HL
    push HL
 
-   ld HL, Fuentetileset
+   ex DE, HL
    ld B, 0
    ld C, A
    add HL, BC     ; HL = FuenteTileSet + A*2
@@ -30,6 +32,7 @@ PintaTexto:
 
    pop HL
    pop BC
+   pop DE
    inc BC         ; Siguiente letra
    inc HL         ; Posicion en pantalla de la siguiente letra
    inc HL

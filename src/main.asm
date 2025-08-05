@@ -19,19 +19,35 @@ InicioCodigo:
 
 
    ; Fondo de pantalla azul oscuro
-   ld A, #c0
+   ld A, #f3
    call LimpiaPantalla
-   ld A, COLOR_BLUE
+   ld A, COLOR_SKY_BLUE
    call ColorBorde
+
+   ; Menu principal
+   call MenuPrincipal
+
+   ; Volvemos a colocar la paleta original
+   ld HL, PALETA
+   ld B, 16
+   call ColoresPaleta
+
+   ; Y borramos la pantalla
+   ld A, #f3
+   call LimpiaPantalla
+
 
    ld HL, #C460 + 56
    ld BC, TEXTO_RETRO
+   ld DE, FuenteColorestileset
    call PintaTexto   
    ld HL, #C550 + 56
    ld BC, TEXTO_PARLA
+   ld DE, FuenteColorestileset
    call PintaTexto   
    ld HL, #C640 + 58
    ld BC, TEXTO_2026
+   ld DE, FuenteColorestileset
    call PintaTexto      
 
    call PintaFondoTablero
@@ -76,6 +92,7 @@ Loop:
    call JuegoTerminado
    jr IniciaJuego
 
+INCLUDE "menu.asm"
 INCLUDE "teclado.asm"
 INCLUDE "tablero.asm"
 INCLUDE "texto.asm"
@@ -83,6 +100,7 @@ INCLUDE "miniTablero.asm"
 INCLUDE "gPiezas.asm"
 INCLUDE "gMiniPiezas.asm"
 INCLUDE "gFuente.asm"
+INCLUDE "gFuenteColores.asm"
 INCLUDE "interrupciones.asm"
 INCLUDE "graficos.asm"
 INCLUDE "variables.asm"
