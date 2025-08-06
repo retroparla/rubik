@@ -1,6 +1,12 @@
 ; Muestra el menu principal con la animacion de colores
 MenuPrincipal:
 
+   ; Fondo de pantalla azul claro
+   ld A, #f3
+   call LimpiaPantalla
+   ld A, COLOR_SKY_BLUE
+   call ColorBorde
+
    ld HL, #C0A1
    ld DE, Pieza_1
    ld A, 28
@@ -157,18 +163,13 @@ MenuPrincipal:
    call PintaBloque14
 
    ; Textos
-   ld HL, #C27F + 16
+   ld HL, #C2D0 + 16
    ld BC, TEXTO_RUBIK
    ld DE, FuenteColorestileset
    call PintaTexto   
 
-   ld HL, #C3C0 + 17
+   ld HL, #C460 + 13
    ld BC, TEXTO_JUGADORES
-   ld DE, Fuentetileset
-   call PintaTexto   
-
-   ld HL, #C500 + 33
-   ld BC, TEXTO_UNO_DOS
    ld DE, Fuentetileset
    call PintaTexto   
 

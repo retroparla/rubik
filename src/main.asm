@@ -17,13 +17,6 @@ InicioCodigo:
    ld A, 0  
    call ModoPantalla
 
-
-   ; Fondo de pantalla azul oscuro
-   ld A, #f3
-   call LimpiaPantalla
-   ld A, COLOR_SKY_BLUE
-   call ColorBorde
-
    ; Menu principal
    call MenuPrincipal
 
@@ -32,23 +25,11 @@ InicioCodigo:
    ld B, 16
    call ColoresPaleta
 
-   ; Y borramos la pantalla
-   ld A, #f3
+   ; Y borramos la pantalla con azul oscuro
+   ld A, #0f
    call LimpiaPantalla
-
-
-   ld HL, #C460 + 56
-   ld BC, TEXTO_RETRO
-   ld DE, FuenteColorestileset
-   call PintaTexto   
-   ld HL, #C550 + 56
-   ld BC, TEXTO_PARLA
-   ld DE, FuenteColorestileset
-   call PintaTexto   
-   ld HL, #C640 + 58
-   ld BC, TEXTO_2026
-   ld DE, FuenteColorestileset
-   call PintaTexto      
+   ld A, COLOR_BLUE
+   call ColorBorde
 
    call PintaFondoTablero
    call PintaTablero
