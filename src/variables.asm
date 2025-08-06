@@ -1,6 +1,6 @@
-; PALETA="0,18,9,24,12,6,3,26,13,2,1,15,3,11"
+; PALETA="7,0,18,9,24,12,6,3,26,13,2,1,15,8,11,23"
 PALETA:
-   DB COLOR_BLACK
+   DB COLOR_PURPLE, COLOR_BLACK  ; Color 0 = transparente
    DB COLOR_BRIGHT_GREEN, COLOR_GREEN
    DB COLOR_BRIGHT_YELLOW, COLOR_YELLOW
    DB COLOR_BRIGHT_RED, COLOR_RED
@@ -8,52 +8,51 @@ PALETA:
    DB COLOR_BRIGHT_BLUE, COLOR_BLUE
    DB COLOR_ORANGE, COLOR_RED 
    DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE
-   DB 0
 
-PALETA_DISP_1 DB COLOR_BLACK
+PALETA_DISP_1 DB COLOR_PURPLE, COLOR_BLACK
               DB COLOR_ORANGE, COLOR_RED
               DB COLOR_BRIGHT_GREEN, COLOR_GREEN
               DB COLOR_BRIGHT_YELLOW, COLOR_YELLOW
               DB COLOR_BRIGHT_RED, COLOR_RED
               DB COLOR_BRIGHT_WHITE, COLOR_WHITE
               DB COLOR_BRIGHT_BLUE, COLOR_BLUE
-              DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE, 0
+              DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE
 
-PALETA_DISP_2 DB COLOR_BLACK
+PALETA_DISP_2 DB COLOR_PURPLE, COLOR_BLACK
               DB COLOR_BRIGHT_BLUE, COLOR_BLUE
               DB COLOR_ORANGE, COLOR_RED
               DB COLOR_BRIGHT_GREEN, COLOR_GREEN
               DB COLOR_BRIGHT_YELLOW, COLOR_YELLOW
               DB COLOR_BRIGHT_RED, COLOR_RED
               DB COLOR_BRIGHT_WHITE, COLOR_WHITE
-              DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE, 0
+              DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE
 
-PALETA_DISP_3 DB COLOR_BLACK
+PALETA_DISP_3 DB COLOR_PURPLE, COLOR_BLACK
               DB COLOR_BRIGHT_WHITE, COLOR_WHITE
               DB COLOR_BRIGHT_BLUE, COLOR_BLUE
               DB COLOR_ORANGE, COLOR_RED
               DB COLOR_BRIGHT_GREEN, COLOR_GREEN
               DB COLOR_BRIGHT_YELLOW, COLOR_YELLOW
               DB COLOR_BRIGHT_RED, COLOR_RED
-              DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE, 0
+              DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE
 
-PALETA_DISP_4 DB COLOR_BLACK
+PALETA_DISP_4 DB COLOR_PURPLE, COLOR_BLACK
               DB COLOR_BRIGHT_RED, COLOR_RED
               DB COLOR_BRIGHT_WHITE, COLOR_WHITE
               DB COLOR_BRIGHT_BLUE, COLOR_BLUE
               DB COLOR_ORANGE, COLOR_RED
               DB COLOR_BRIGHT_GREEN, COLOR_GREEN
               DB COLOR_BRIGHT_YELLOW, COLOR_YELLOW
-              DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE, 0
+              DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE
 
-PALETA_DISP_5 DB COLOR_BLACK
+PALETA_DISP_5 DB COLOR_PURPLE, COLOR_BLACK
               DB COLOR_BRIGHT_YELLOW, COLOR_YELLOW
               DB COLOR_BRIGHT_RED, COLOR_RED
               DB COLOR_BRIGHT_WHITE, COLOR_WHITE 
               DB COLOR_BRIGHT_BLUE, COLOR_BLUE
               DB COLOR_ORANGE, COLOR_RED
               DB COLOR_BRIGHT_GREEN, COLOR_GREEN
-              DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE, 0
+              DB COLOR_SKY_BLUE, COLOR_BRIGHT_WHITE
 
 TABLA_SCANLINES DS LINEAS_POR_PANTALLA*2 ; Direcciones de inicio de cada linea de pantalla
 
@@ -128,3 +127,22 @@ TEXTO_JUGADORES DB 55,96,56,64,"JUGADORES",#FF
 TEXTO_UNO_DOS DB 55,96,56,#FF
 
 RANDSEED DW #475F
+
+ORG #7F00   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
+               ;    0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F
+TABLA_MASCARAS DB #FF, #AA, #55, #00, #AA, #AA, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 0
+               DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 1
+               DB #55, #00, #55, #00, #00, #00, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 2
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 3
+               DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 4
+               DB #AA, #AA, #00, #00, #AA, #AA, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 5
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 6
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 7
+               DB #55, #00, #55, #00, #00, #00, #00, #00, #55, #00, #55, #00, #00, #00, #00, #00   ; 8
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; 9
+               DB #55, #00, #55, #00, #00, #00, #00, #00, #00, #00, #55, #00, #00, #00, #00, #00   ; A
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; B
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; C
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; D
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; E
+               DB #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00, #00   ; F

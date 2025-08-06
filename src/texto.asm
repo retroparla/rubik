@@ -28,7 +28,7 @@ PintaTexto:
 
    pop HL        ;
    ld A, 16        ; Altura de las letras
-   call PintaBloque8
+   call PintaBloque8Mask
 
    pop HL
    pop BC

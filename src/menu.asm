@@ -2,7 +2,7 @@
 MenuPrincipal:
 
    ; Fondo de pantalla azul claro
-   ld A, #f3
+   ld A, #3f
    call LimpiaPantalla
    ld A, COLOR_SKY_BLUE
    call ColorBorde
@@ -163,7 +163,7 @@ MenuPrincipal:
    call PintaBloque14
 
    ; Textos
-   ld HL, #C2D0 + 16
+   ld HL, #C2D0 + 15
    ld BC, TEXTO_RUBIK
    ld DE, FuenteColorestileset
    call PintaTexto   

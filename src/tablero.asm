@@ -7,7 +7,7 @@ PintaFondoTablero_bucle_init:
    ld B, 41       ; Columnas (82 pixels/2)
    ld C, 0
 PintaFondoTablero_bucle:
-   ld (HL), #00   ; Negro
+   ld (HL), #c0   ; Negro
    inc HL
    djnz PintaFondoTablero_bucle
    add HL, DE     ; Salto a siguiente linea

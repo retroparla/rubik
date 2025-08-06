@@ -204,3 +204,63 @@ PintaBloque14_SiguienteLinea
          dec A
          jp NZ, PintaBloque14
          ret   
+
+; ***********************************************************
+; PintaBloque8Mask: imprime sprite de 16 pixels de ancho 
+; usando la tabla de mascaras
+; HL: destino en memoria de video
+; A: alto del bloque 
+; DE: origen del sprite
+; Modifica: DE, BC, HL, A
+; ***********************************************************
+PintaBloque8Mask:
+   ld BC, TABLA_MASCARAS
+   ex AF, AF'  ; Preservamos A (alto del bloque)
+   ; Desenrollamos la rutina de copiado de una linea (4 bytes)
+   ; Primer byte
+   ld A, (DE)   ; Byte de pantalla en A
+   ld C, A      ; B no varia, C es el indice en la tabla
+   ld A, (BC)   ; Traemos el valor de la tabla
+   and (HL)     ; AND con mascara
+   or C         ; OR con sprite
+   ld (HL), A   ; Volcamos a pantalla
+   inc DE       ; Siguiente byte en sprite
+   inc HL       ; Siguiente pixel en pantalla
+   ; Segundo byte
+   ld A, (DE)   ; Byte de pantalla en A
+   ld C, A      ; B no varia, C es el indice en la tabla
+   ld A, (BC)   ; Traemos el valor de la tabla
+   and (HL)     ; AND con mascara
+   or C         ; OR con sprite
+   ld (HL), A   ; Volcamos a pantalla
+   inc DE       ; Siguiente byte en sprite
+   inc HL       ; Siguiente pixel en pantalla
+   ; Tercer byte
+   ld A, (DE)   ; Byte de pantalla en A
+   ld C, A      ; B no varia, C es el indice en la tabla
+   ld A, (BC)   ; Traemos el valor de la tabla
+   and (HL)     ; AND con mascara
+   or C         ; OR con sprite
+   ld (HL), A   ; Volcamos a pantalla
+   inc DE       ; Siguiente byte en sprite
+   inc HL       ; Siguiente pixel en pantalla
+   ; Cuarto byte
+   ld A, (DE)   ; Byte de pantalla en A
+   ld C, A      ; B no varia, C es el indice en la tabla
+   ld A, (BC)   ; Traemos el valor de la tabla
+   and (HL)     ; AND con mascara
+   or C         ; OR con sprite
+   ld (HL), A   ; Volcamos a pantalla
+   inc DE       ; Siguiente byte en sprite
+   inc HL       ; Siguiente pixel en pantalla    
+
+   ld BC, #7FC ; Primer pixel de la siguiente linea (#800 - 4 bytes) 
+   add HL, BC
+   jp NC, PintaBloque8Mask_SiguienteLinea
+   ld BC, #C050
+   add HL, BC
+PintaBloque8Mask_SiguienteLinea
+   ex AF, AF'  ; Recuperamos contador de lineas
+   dec A
+   jp NZ, PintaBloque8Mask
+   ret

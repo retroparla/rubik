@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 
-PALETA="0,18,9,24,12,6,3,26,13,2,1,15,8,11,23"
+PALETA="7,0,18,9,24,12,6,3,26,13,2,1,15,8,11,23"
 
 # Genera el asm correspondiente a las piezas del juego
 img2cpc -fwp $PALETA -of asm -m 0 -o src/gPiezas -abn -bn Pieza -nt -h 28 -w 14 data/piezas.png

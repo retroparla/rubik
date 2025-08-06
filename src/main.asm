@@ -26,13 +26,26 @@ InicioCodigo:
    call ColoresPaleta
 
    ; Y borramos la pantalla con azul oscuro
-   ld A, #0f
+   ld A, #cf
    call LimpiaPantalla
    ld A, COLOR_BLUE
    call ColorBorde
 
    call PintaFondoTablero
    call PintaTablero
+
+   ld HL, #C460 + 56
+   ld BC, TEXTO_RETRO
+   ld DE, FuenteColorestileset
+   call PintaTexto   
+   ld HL, #C550 + 56
+   ld BC, TEXTO_PARLA
+   ld DE, FuenteColorestileset
+   call PintaTexto   
+   ld HL, #C640 + 58
+   ld BC, TEXTO_2026
+   ld DE, FuenteColorestileset
+   call PintaTexto  
 
 IniciaJuego:
 
