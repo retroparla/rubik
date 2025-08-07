@@ -20,6 +20,29 @@ InicioCodigo:
    ; Menu principal
    call MenuPrincipal
 
+
+
+
+
+
+   
+   ; TEST PUERTO PARALELO
+   ; Espera hasta que BUSY=0
+serial:
+
+   ld A, %01110000
+   call EnviaByte
+
+   call BitDelay
+   call BitDelay
+   call BitDelay
+   call BitDelay
+   call BitDelay
+   call BitDelay
+   jr serial
+
+
+
    ; Volvemos a colocar la paleta original
    ld HL, PALETA
    ld B, 16
@@ -86,6 +109,7 @@ Loop:
    call JuegoTerminado
    jr IniciaJuego
 
+INCLUDE "comms.asm"
 INCLUDE "menu.asm"
 INCLUDE "teclado.asm"
 INCLUDE "tablero.asm"

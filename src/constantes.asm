@@ -7,6 +7,9 @@ LINEAS_POR_PANTALLA  EQU 200
 POS_TABLERO          EQU #C0A4
 POS_MINI_TABLERO     EQU #C0D4
 
+; Retardo en la transmision/recepcion de cada bit
+COMMS_BIT_DELAY      EQU 250
+
 ; Colores de la paleta
 COLOR_BLACK          EQU #54  ; 0
 COLOR_BLUE           EQU #44  ; 1
