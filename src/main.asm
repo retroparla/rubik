@@ -28,18 +28,18 @@ InicioCodigo:
    
    ; TEST PUERTO PARALELO
    ; Espera hasta que BUSY=0
-serial:
+; serial:
 
-   ld A, %01110000
-   call EnviaByte
+;    ld A, %01110000
+;    call EnviaByte
 
-   call BitDelay
-   call BitDelay
-   call BitDelay
-   call BitDelay
-   call BitDelay
-   call BitDelay
-   jr serial
+;    call BitDelay
+;    call BitDelay
+;    call BitDelay
+;    call BitDelay
+;    call BitDelay
+;    call BitDelay
+;    jr serial
 
 
 
@@ -72,17 +72,18 @@ serial:
 
 IniciaJuego:
 
-
-
-   ld B, 30
-TEST_LOOP:
-   push BC
-   call GeneraPatronAleatorio
+   call RecibePatron
    call PintaMiniTablero
-   ld BC, #1000
-   call Retardo
-   pop BC
-   djnz TEST_LOOP
+
+;    ld B, 30
+; TEST_LOOP:
+;    push BC
+;    call GeneraPatronAleatorio
+;    call PintaMiniTablero
+;    ld BC, #1000
+;    call Retardo
+;    pop BC
+;    djnz TEST_LOOP
 
    
   

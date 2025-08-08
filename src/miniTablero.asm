@@ -124,3 +124,28 @@ GeneraPatronAleatorio_SacaPieza:
    ld A, (MINI_TABLERO_TEMP+8)
    ld (IX+18), A
    ret
+
+
+   ; Recibe las 9 piezas a traves del puerto paralelo
+   RecibePatron:
+      ld IX, MINI_TABLERO
+      call RecibeByte
+      ld (IX+6), A
+      call RecibeByte
+      ld (IX+7), A
+      call RecibeByte
+      ld (IX+8), A
+      call RecibeByte
+      ld (IX+11), A
+      call RecibeByte
+      ld (IX+12), A
+      call RecibeByte
+      ld (IX+13), A
+      call RecibeByte
+      ld (IX+16), A
+      call RecibeByte
+      ld (IX+17), A
+      call RecibeByte
+      ld (IX+18), A
+      ret
+

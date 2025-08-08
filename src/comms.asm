@@ -1,11 +1,14 @@
+; El pin BUSY esta a 1 cuando no hay nada conectado (por una resistencia pull-up interna)
+; Por tanto para notificar que el equipo esta preparado para la conexion
+; ponemos D0 a 0.
 EnviaREADY:
-   ld BC,&EF01    ; D0 = 1
+   ld BC,&EF00    ; D0 = 0
    out (C), C
    ret
 
 
 EnviaNOREADY:
-   ld BC,&EF00    ; D0 = 1
+   ld BC,&EF01    ; D0 = 1
    out (C), C
    ret
 
@@ -13,9 +16,9 @@ EnviaNOREADY:
 EsperaREADY:
    ld B,&F5	      ; I/O port address for PPI 8255 port B
    in A,(C)			; read port B inputs
-   and %01000000	; Bit 6 = BUSY (1 ready, 0 not ready)
+   and %01000000	; Bit 6 = BUSY (0 ready, 1 not ready)
    cp 0
-   jr Z, EsperaREADY
+   jr NZ, EsperaREADY
    ret
 
 BitDelay:
@@ -37,9 +40,9 @@ MedioBitDelay_Loop:
 ; Envia un byte por D0 empezando por el bit menos significativo
 EnviaByte:
    ld BC, &EF00
-   ld D, 0
+   ld D, 01
 
-   ; Bit de start (LOW)
+   ; Bit de start (HIGH)
    out (C), D
    call BitDelay
 
@@ -58,8 +61,8 @@ EnviaByte_Bit:
    dec E
    jr NZ, EnviaByte_Bit
 
-   ; Bit de parada (HIGH)
-   ld BC, &EF01
+   ; Bit de parada (LOW)
+   ld BC, &EF00
    nop            ; Igualamos la duracion de cada bit
    out (C), C
    call BitDelay
@@ -67,7 +70,7 @@ EnviaByte_Bit:
    ret
 
 
-; Recibe bit de start + 8 bits de datos (LSB) + bit stop
+; Recibe bit de start (HIGH) + 8 bits de datos (LSB) + bit stop (LOW)
 RecibeByte:
    ld B, &F5	      ; I/O port address for PPI 8255 port B
    ld E, 8        ; Contador de bits   
@@ -75,7 +78,7 @@ RecibeByte_EsperaStart:
    in A, (C)			
    and %01000000  ; Bit 6 (BUSY <-> D0)
    cp 0
-   jp NZ, RecibeByte_EsperaStart
+   jp Z, RecibeByte_EsperaStart
 
    ; Esperamos bit y medio para leer "justo" en el centro del siguiente bit
    call MedioBitDelay
@@ -96,8 +99,8 @@ RecibeByte_NoCero:
    dec E
    jr NZ, RecibeByte_Bit
 
-   ; Stop bit
-   call BitDelay
+   ; Stop bit (HIGH)
+   call BitDelay  ; Ignoramos el bit
 
    ret
 
