@@ -69,17 +69,17 @@ TABLA_MINI_PIEZAS    DW MiniPieza_0, MiniPieza_1, MiniPieza_2, MiniPieza_3, Mini
 ; Matriz con las piezas del tablero (5x5)
 ; 0 hueco, 1 verde, 2 amarilla, 3 roja
 ; 4 blanca, 5 azul, 6 naranja
-TABLERO  DB 0,1,2,3,4
-         DB 5,6,1,2,3
-         DB 4,5,6,1,2
-         DB 3,4,5,6,1
-         DB 2,3,4,5,6
-
-MINI_TABLERO DB 0,0,0,0,0
-             DB 0,3,3,4,0
-             DB 0,2,2,3,0
-             DB 0,5,4,1,0
-             DB 0,0,0,0,0    
+TABLERO  DB 6,6,6,6,6
+         DB 6,6,6,6,6
+         DB 6,6,6,6,6
+         DB 6,6,6,6,6
+         DB 6,6,6,6,6
+         
+MINI_TABLERO  DB 6,6,6,6,6
+         DB 6,6,6,6,6
+         DB 6,6,6,6,6
+         DB 6,6,6,6,6
+         DB 6,6,6,6,6
 
 ; Numero de jugadores en la partida actual
 NUM_JUGADORES DB 0
@@ -128,6 +128,8 @@ TEXTO_2026 DB 56,54,56,60,#FF
 TEXTO_RUBIK DB "RUBIK",97,"S",64,"RACE",#FF
 TEXTO_JUGADORES DB 55,96,56,64,"JUGADORES",#FF
 TEXTO_UNO_DOS DB 55,96,56,#FF
+TEXTO_ESPERANDO DB 64,64,"ESPERANDO",64,#FF
+TEXTO_OPONENTE DB 64,64,64,"OPONENTE",64,64,#FF
 
 RANDSEED DW #475F
 

@@ -12,6 +12,13 @@ EnviaNOREADY:
    out (C), C
    ret
 
+; Devuelve en A el estado del pin de entrada BUSY
+; A = 0 (READY), A = 1 (NOT READY)
+ChequeaREADY:
+   ld B, &F5
+   in A, (C)
+   and %01000000
+   ret
 
 EsperaREADY:
    ld B,&F5	      ; I/O port address for PPI 8255 port B
@@ -38,6 +45,7 @@ MedioBitDelay_Loop:
    ret
 
 ; Envia un byte por D0 empezando por el bit menos significativo
+; A = byte a enviar
 EnviaByte:
    ld BC, &EF00
    ld D, 01
@@ -66,11 +74,12 @@ EnviaByte_Bit:
    nop            ; Igualamos la duracion de cada bit
    out (C), C
    call BitDelay
-
+   call BitDelay  ; x2 para separar un byte de otro
    ret
 
 
 ; Recibe bit de start (HIGH) + 8 bits de datos (LSB) + bit stop (LOW)
+; A = byte recibido
 RecibeByte:
    ld B, &F5	      ; I/O port address for PPI 8255 port B
    ld E, 8        ; Contador de bits   
@@ -99,8 +108,33 @@ RecibeByte_NoCero:
    dec E
    jr NZ, RecibeByte_Bit
 
-   ; Stop bit (HIGH)
+   ; Stop bit (LOW)
    call BitDelay  ; Ignoramos el bit
 
    ret
 
+; Envia una ristra de E bytes con origen HL
+EnviaBytes:
+   push HL
+   push DE
+   ld A, (HL)
+   call EnviaByte
+   pop DE
+   pop HL
+   inc HL
+   dec E
+   jr NZ, EnviaBytes
+   ret
+
+; Recibe E bytes y los guarda en HL
+RecibeBytes:
+   push HL
+   push DE
+   call RecibeByte
+   pop DE
+   pop HL
+   ld (HL), A
+   inc HL
+   dec E
+   jr NZ, RecibeBytes
+   ret

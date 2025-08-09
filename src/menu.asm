@@ -231,3 +231,20 @@ MenuPrincipal_EsperaTecla:
    jr MenuPrincipal_EsperaTecla
 
    ret
+
+
+; Muestra el texto mientras esperamos a que
+; el oponente se conecte
+MuestraPantallaEspera:
+   
+   ld HL, #C2D0 + 15
+   ld BC, TEXTO_ESPERANDO
+   ld DE, Fuentetileset
+   call PintaTexto   
+
+   ld HL, #C460 + 13
+   ld BC, TEXTO_OPONENTE
+   ld DE, Fuentetileset
+   call PintaTexto  
+
+   ret

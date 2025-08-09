@@ -56,6 +56,8 @@ PintaPieza:
 
 ; Pinta las 24+1 piezas del tablero
 PintaTablero:
+   ; Primero el fondo negro
+   call PintaFondoTablero
    ld A, 24
 PintaTablero_bucle:
    push AF

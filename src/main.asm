@@ -17,8 +17,12 @@ InicioCodigo:
    ld A, 0  
    call ModoPantalla
 
+   ; Ponemos la linea BUSY a 1 para indicar que no estamos 
+   ; esperando el modo multijugador
+   call EnviaNOREADY
+
 BucleMenuPrincipal:
-   ; Mostramso el menu principal y esperamos la seleccion
+   ; Mostramos el menu principal y esperamos la seleccion
    ; del numero de jugadores
    call MenuPrincipal
 
@@ -47,7 +51,7 @@ ComienzaJuego:
    call ColoresPaleta
 
    ; Y borramos la pantalla con azul oscuro
-   ld A, #cf
+   ld A, #CF
    call LimpiaPantalla
    ld A, COLOR_BLUE
    call ColorBorde
@@ -56,20 +60,81 @@ ComienzaJuego:
    cp 2
    jr Z, IniciaJuego_2Jugadores
 
-
-IniciaJuego_2Jugadores:
-
-
    ; Un jugador:
    ; 1. Genera el tablero aleatorio.
    ; 2. Genera el patron aleatorio.
    ; 3. Bucle principal del juego.
 
    call GeneraTableroAleatorio
-   call PintaFondoTablero
    call PintaTablero
    call GeneraPatronesAleatorios
-  
+   jp IniciaJuego
+
+IniciaJuego_2Jugadores:
+
+   ; Dos jugadores:
+   ; 1. Comprueba entrada BUSY
+   ; 2. Si el otro oponente ya estaba preparado,
+   ; recibimos el tablero y el patron y empezamos.
+   ; 3. Si el otro oponente no esta preparado,
+   ; quedamos a la espera y cuando se conecte
+   ; le enviamos el tablero y el patron.
+   ; 4. Comienza el juego.
+   ; 5. Si ganamos, notificamos al oponente.
+   ; 6. Una vez por frame, comprobamos si el
+   ; oponente ha ganado.
+
+   ; 1. Comprobamos si el otro oponente ya nos estaba 
+   ; esperando con la linea BUSY a 0
+   call ChequeaREADY
+   cp 0     ; El oponente ya esta preparado y sera el MASTER
+   jp Z, IniciaJuego_2JugadoresNoMaster
+
+   ; El oponente no esta preparado. Ponemos nuestro BUSY a 0 y le esperamos
+   call MuestraPantallaEspera
+   call EnviaREADY
+   call EsperaREADY  
+
+   ; El oponente ya se ha conectado y nosotros somos MASTER.
+   ; Generamos tanto el tablero como el patron y se lo enviamos
+   ld A, #CF
+   call LimpiaPantalla
+      
+   call GeneraTableroAleatorio
+   ld HL, TABLERO
+   ld E, 25
+   call EnviaBytes
+
+   call PintaTablero
+
+   call GeneraPatronesAleatorios
+   ld HL, MINI_TABLERO
+   ld E, 25
+   call EnviaBytes
+
+   jp IniciaJuego
+
+
+IniciaJuego_2JugadoresNoMaster:
+
+
+   ; El oponente nos estaba esperando. Ponemos nuestro READY a 0.
+   call EnviaREADY
+   ; Esperamos a que nos mande el tablero completo
+   ld HL, TABLERO
+   ld E, 25
+   call RecibeBytes
+   ; Lo pintamos
+   call PintaTablero
+   ; Y luego recibimos el mini tablero con el patron a jugar
+   ld HL, MINI_TABLERO
+   ld E, 25
+   call RecibeBytes
+   ; Lo pintamos tambien y comienza el juego
+   call PintaMiniTablero
+   ; Posicion inicial del hueco
+   ld A, 12
+   ld (HUECO), A
 
 IniciaJuego:
    ; Instalamos nuestra rutina de servicio de interrupciones
@@ -93,7 +158,7 @@ Loop:
 
    ; Ganador!
    call JuegoTerminado
-   jr InicioCodigo
+   jp InicioCodigo
 
 INCLUDE "comms.asm"
 INCLUDE "menu.asm"
