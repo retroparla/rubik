@@ -59,6 +59,21 @@ Random:
       ret
 
 
+; Generamos varios mini tableros aleatorios para
+; crear el efecto de animacion. El ultimo sera
+; el patron que se jugara finalmente.
+GeneraPatronesAleatorios:
+   ld B, 30
+GeneraPatronesAleatorios_Loop:
+   push BC
+   call GeneraPatronAleatorio
+   call PintaMiniTablero
+   ld BC, #1000
+   call Retardo
+   pop BC
+   djnz GeneraPatronesAleatorios_Loop
+   ret
+
 ; Genera un patron aleatorio de 3x3 piezas.
 ; No se pueden colocar mas de 4 piezas del mismo color.
 ; Para eso usamos el array PIEZAS_DISPONIBLES

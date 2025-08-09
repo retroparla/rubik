@@ -17,31 +17,29 @@ InicioCodigo:
    ld A, 0  
    call ModoPantalla
 
-   ; Menu principal
+BucleMenuPrincipal:
+   ; Mostramso el menu principal y esperamos la seleccion
+   ; del numero de jugadores
    call MenuPrincipal
 
+   ; Salimos del menu principal al pulsar una tecla.
+   ; Si no es 1 o 2, volvemos a mostrar el menu.
+   ; Leemos la fila 48 del teclado (X,Z,CAPSLOCK,A,TAB,Q,ESC,2,1)
+   ld A, #48
+   call LeerFilaTeclado
+   bit 0, A    ; 1 pulsado?
+   jp NZ, BucleMenuPrincipal_Comprueba2Jugadores
+   ld A, 1  
+   ld (NUM_JUGADORES), A   ; Un jugador 
+   jp ComienzaJuego
+BucleMenuPrincipal_Comprueba2Jugadores:
+   bit 1, A    ; 2 pulsado?
+   jp NZ, BucleMenuPrincipal  ; Ni 1 ni 2, vuelve a mostrar el menu
+   ld A, 2
+   ld (NUM_JUGADORES), A   ; Dos jugadores
 
 
-
-
-
-   
-   ; TEST PUERTO PARALELO
-   ; Espera hasta que BUSY=0
-; serial:
-
-;    ld A, %01110000
-;    call EnviaByte
-
-;    call BitDelay
-;    call BitDelay
-;    call BitDelay
-;    call BitDelay
-;    call BitDelay
-;    call BitDelay
-;    jr serial
-
-
+ComienzaJuego:
 
    ; Volvemos a colocar la paleta original
    ld HL, PALETA
@@ -54,39 +52,26 @@ InicioCodigo:
    ld A, COLOR_BLUE
    call ColorBorde
 
+   ld A, (NUM_JUGADORES)
+   cp 2
+   jr Z, IniciaJuego_2Jugadores
+
+
+IniciaJuego_2Jugadores:
+
+
+   ; Un jugador:
+   ; 1. Genera el tablero aleatorio.
+   ; 2. Genera el patron aleatorio.
+   ; 3. Bucle principal del juego.
+
+   call GeneraTableroAleatorio
    call PintaFondoTablero
    call PintaTablero
-
-   ld HL, #C460 + 56
-   ld BC, TEXTO_RETRO
-   ld DE, FuenteColorestileset
-   call PintaTexto   
-   ld HL, #C550 + 56
-   ld BC, TEXTO_PARLA
-   ld DE, FuenteColorestileset
-   call PintaTexto   
-   ld HL, #C640 + 58
-   ld BC, TEXTO_2026
-   ld DE, FuenteColorestileset
-   call PintaTexto  
+   call GeneraPatronesAleatorios
+  
 
 IniciaJuego:
-
-   call RecibePatron
-   call PintaMiniTablero
-
-;    ld B, 30
-; TEST_LOOP:
-;    push BC
-;    call GeneraPatronAleatorio
-;    call PintaMiniTablero
-;    ld BC, #1000
-;    call Retardo
-;    pop BC
-;    djnz TEST_LOOP
-
-   
-  
    ; Instalamos nuestra rutina de servicio de interrupciones
    ; justo después del VSync
    di 
@@ -108,7 +93,7 @@ Loop:
 
    ; Ganador!
    call JuegoTerminado
-   jr IniciaJuego
+   jr InicioCodigo
 
 INCLUDE "comms.asm"
 INCLUDE "menu.asm"

@@ -64,6 +64,21 @@ PintaTablero_bucle:
    dec A
    cp 255   
    jr NZ, PintaTablero_bucle
+
+   ; RETRO PARLA 2026
+   ld HL, #C460 + 56
+   ld BC, TEXTO_RETRO
+   ld DE, FuenteColorestileset
+   call PintaTexto   
+   ld HL, #C550 + 56
+   ld BC, TEXTO_PARLA
+   ld DE, FuenteColorestileset
+   call PintaTexto   
+   ld HL, #C640 + 58
+   ld BC, TEXTO_2026
+   ld DE, FuenteColorestileset
+   call PintaTexto  
+
    ret
 
 
@@ -292,4 +307,61 @@ Retardo:
    ld A, C
    cp 0
    jr NZ, Retardo
+   ret
+
+
+; Rellena aleatoriamente el tablero con las 24 piezas.
+; No se pueden colocar mas de 4 piezas del mismo color.
+; Para eso usamos el array PIEZAS_DISPONIBLES
+; que nos dice cuantas piezas podemos colocar aun
+; de cada tipo. Empezamos con 4 piezas de cada tipo
+; y quitamos una cuando salga elegida. El array tiene 
+; 8 posiciones pero solo usamos de la 1 a la 6
+; correspondientes a los seis tipos de piezas.
+GeneraTableroAleatorio:
+   ld DE, 0    ; Indice a las casilla del tablero
+   ; Reseteamos el array de piezas disponibles (4 por tipo)
+   ld A, 4
+   ld (PIEZAS_DISPONIBLES+1), A
+   ld (PIEZAS_DISPONIBLES+2), A
+   ld (PIEZAS_DISPONIBLES+3), A
+   ld (PIEZAS_DISPONIBLES+4), A
+   ld (PIEZAS_DISPONIBLES+5), A
+   ld (PIEZAS_DISPONIBLES+6), A
+GeneraTableroAleatorio_SacaPieza:
+   ; Generamos un numero aleatorio entre 0 y 7
+   push DE     ; Guardamos el indice al tablero
+   call Random
+   pop DE
+   and %00000111  
+   ; Comprobamos si quedan piezas disponibles de ese tipo
+   ; (0 y 7 van a fallar siempre porque no existe ese tipo)
+   ld HL, PIEZAS_DISPONIBLES
+   ld B, 0
+   ld C, A
+   add HL, BC
+   ld A, (HL)  ; A = numero de piezas disponibles de ese tipo
+   cp 0        ; Quedan piezas de ese color?
+   jr Z, GeneraTableroAleatorio_SacaPieza ; No hay piezas, prueba otra vez
+   dec A       ; Hay piezas disponibles de ese tipo. Cogemos una.
+   ld (HL), A  ; Actualizamos las piezas disponibles de ese tipo (una menos)
+   ; Colocamos la pieza en la casilla del tablero 
+   ld HL, TABLERO
+   add HL, DE  ; HL -> casilla del tablero 
+   ld (HL), C  ; Colocamos la pieza en la casilla
+   inc E       ; Apuntamos a la siguiente casilla del tablero
+   ld A, E
+   cp 24        ; Hemos terminado de colocar todas las piezas
+   jr NZ, GeneraTableroAleatorio_SacaPieza
+   ; El hueco estaria en la ultima casilla, que no hemos rellenado. 
+   ; Lo intercambiamos por la pieza en la casilla central. Así evitamos que un tablero
+   ; pudiera coincidir de inicio con el patron aleatorio.
+   inc HL      ; Apunta a la casilla 25
+   ld IX, TABLERO
+   ld A, (IX+12)  ; Pieza en casilla central
+   ld (HL), A     ; La movemos a la casilla 25
+   ld (IX+12), 0  ; Ponemos el hueco en el centro
+   ld A, 12
+   ld (HUECO), A  ; Y guardamos la posicion del hueco
+
    ret

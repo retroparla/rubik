@@ -81,6 +81,9 @@ MINI_TABLERO DB 0,0,0,0,0
              DB 0,5,4,1,0
              DB 0,0,0,0,0    
 
+; Numero de jugadores en la partida actual
+NUM_JUGADORES DB 0
+
 ; Array 3x3 temporal usado al generar el patron aleatorio
 MINI_TABLERO_TEMP DB 0,0,0,0,0,0,0,0,0     
 
