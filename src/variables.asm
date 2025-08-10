@@ -69,17 +69,17 @@ TABLA_MINI_PIEZAS    DW MiniPieza_0, MiniPieza_1, MiniPieza_2, MiniPieza_3, Mini
 ; Matriz con las piezas del tablero (5x5)
 ; 0 hueco, 1 verde, 2 amarilla, 3 roja
 ; 4 blanca, 5 azul, 6 naranja
-TABLERO  DB 6,6,6,6,6
-         DB 6,6,6,6,6
-         DB 6,6,6,6,6
-         DB 6,6,6,6,6
-         DB 6,6,6,6,6
+TABLERO  DB 1,2,3,4,5
+         DB 6,1,2,3,4
+         DB 5,6,0,1,2
+         DB 3,4,5,6,1
+         DB 2,3,4,5,6
          
-MINI_TABLERO  DB 6,6,6,6,6
-         DB 6,6,6,6,6
-         DB 6,6,6,6,6
-         DB 6,6,6,6,6
-         DB 6,6,6,6,6
+MINI_TABLERO  DB 0,0,0,0,0
+              DB 0,1,2,2,0
+              DB 0,3,1,2,0
+              DB 0,3,3,1,0
+              DB 0,0,0,0,0
 
 ; Numero de jugadores en la partida actual
 NUM_JUGADORES DB 0
