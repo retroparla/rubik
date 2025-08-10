@@ -18,6 +18,8 @@ a puerto de expansion? Se podria usar el puerto de joystick como entrada,
 
 Tareas pendientes:
 
--Salir al menu principal (con ESC) desde la pantalla de "Esperando oponente".
 -Notificar el ganador al otro oponente en el modo de 2 jugadores.
 -Soporte para joystick/mandos.
+-Poner READY a off una vez se empiece a jugar. Si alguno de los jugadores
+vuelve al menu principal y vuelve a entrar en 2 jugadores, ahora mismo se
+esta encontrando el READY activado porque el oponente lo sigue teniendo a on.

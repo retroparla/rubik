@@ -90,11 +90,23 @@ IniciaJuego_2Jugadores:
    cp 0     ; El oponente ya esta preparado y sera el MASTER
    jp Z, IniciaJuego_2JugadoresNoMaster
 
-   ; El oponente no esta preparado. Ponemos nuestro BUSY a 0 y le esperamos
+   ; El oponente no esta preparado. Ponemos nuestro BUSY a 0 y le esperamos.
+   ; En cada ciclo de este bucle comprobamos si el oponente se ha conectado
+   ; o si el jugador ha presionado ESCAPE para volver al menu principal.
    call MuestraPantallaEspera
    call EnviaREADY
-   call EsperaREADY  
+EsperaOponente:
+   call ChequeaREADY
+   cp 0  ; Oponente preparado, empezamos juego
+   jr Z, OponenteListo
+   ; Leemos la fila 48 del teclado (X,Z,CAPSLOCK,A,TAB,Q,ESC,2,1)
+   ld A, #48
+   call LeerFilaTeclado
+   bit 2, A    ; ESC pulsado?
+   jp Z, InicioCodigo   ; Cancelamos y volvemos al menu
+   jr EsperaOponente    ; Ni READY ni ESC, seguimos en el bucle...
 
+OponenteListo:
    ; El oponente ya se ha conectado y nosotros somos MASTER.
    ; Generamos tanto el tablero como el patron y se lo enviamos
    ld A, #CF
