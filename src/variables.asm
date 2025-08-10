@@ -130,8 +130,12 @@ TEXTO_JUGADORES DB 55,96,56,64,"JUGADORES",#FF
 TEXTO_UNO_DOS DB 55,96,56,#FF
 TEXTO_ESPERANDO DB 64,64,"ESPERANDO",64,#FF
 TEXTO_OPONENTE DB 64,64,64,"OPONENTE",64,64,#FF
+TEXTO_SALIR_JUEGO DB "@@[SALIR@S","\\","N]@@", #FF
 
 RANDSEED DW #475F
+
+; Buffer de memoria usado para guardar el fondo al pintar el texto de salir del juego
+BUFFER_PANTALLA DS 80*16   ; 80 bytes por linea * 16 lineas
 
 ORG #7F00   ; Alineamos la tabla de mascaras a 256 bytes para acelerar la busqueda
                ;    0    1    2    3    4    5    6    7    8    9    A    B    C    D    E    F

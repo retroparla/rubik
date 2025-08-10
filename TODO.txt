@@ -16,3 +16,8 @@ los dos tableros simultaneamente para detectar cuando uno de los dos gana.
 a puerto de expansion? Se podria usar el puerto de joystick como entrada, 
 ¿pero cual seria la salida? ¿Expansion->Joystick? RETO
 
+Tareas pendientes:
+
+-Salir al menu principal (con ESC) desde la pantalla de "Esperando oponente".
+-Notificar el ganador al otro oponente en el modo de 2 jugadores.
+-Soporte para joystick/mandos.

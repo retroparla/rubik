@@ -248,3 +248,61 @@ MuestraPantallaEspera:
    call PintaTexto  
 
    ret
+
+
+; Al pulsar ESC se pregunta al jugador si realmente
+; quiere volver al menu principal.
+ReiniciarJuego:
+   di    ; Paramos el bucle de interrupciones
+   ; Antes de mostrar el texto de confirmacion,
+   ; guardamos el fondo que va a sobreescribir para
+   ; luego poder restaurarlo en caso de que el 
+   ; jugador elija no salir
+   ld HL, #C370
+   ld A, 16
+   call GuardaFondoPantalla
+
+   ; Mostramos el texto
+   ld HL, #C370 + 8
+   ld BC, TEXTO_SALIR_JUEGO
+   ld DE, Fuentetileset
+   call PintaTexto
+
+ReiniciaJuego_EsperaESC:
+   ; Esperamos a que se suelte la tecla ESC
+   ld B, 0
+   ld C, 1   ; Numero de veces que comprueba el teclado
+   call EsperaTecla
+   cp 0        ; Ninguna tecla pulsada
+   jp NZ, ReiniciaJuego_EsperaESC
+
+ReiniciaJuego_EsperaRespuesta:
+   ; Esperamos a que el jugador elija Si o No
+   ; Leemos la fila 47 del teclado (X, C, D, S, W, E, 3, 4)
+   ld A, #47
+   call LeerFilaTeclado
+   bit 4, A    ; S pulsada?
+   jp NZ, ReiniciaJuego_CompruebaNo    ; S no pulsada, comprobamos la N
+   jp InicioCodigo   ; Reiniciamos el juego
+ReiniciaJuego_CompruebaNo:
+   ; Leemos la fila 45 del teclado (Espacio, N, J, H, Y, U, 7, 8)
+   ld A, #45
+   call LeerFilaTeclado
+   bit 6, A    ; N pulsada?
+   jp NZ, ReiniciaJuego_EsperaRespuesta    ; N no pulsada, volvemos a leer
+
+   ; Restauramos el fondo borrado por el texto
+   ld HL, #C370
+   ld A, 16
+   call RestauraFondoPantalla
+
+   ; Continuamos el juego, esperamos al retrazo vertical 
+   ; y volvemos a habilitar las interrupciones
+   call VSync
+   ld A, #C3         ; JP
+   ld (#38), A       ; 0038 JP
+   ld HL, Interrupcion0      
+   ld (#39), HL      ; 0038 JP Int0
+   ei    ; Restaura interrupciones
+   jp Loop     ; Vuelve al bucle principal
+

@@ -153,14 +153,14 @@ Interrupcion3_CompruebaAbajo:
       jr Interrupcion3_GuardaTecla
 
 Interrupcion3_CompruebaEscape:
-      ; ; ESC?
-      ; bit KEY_ESCAPE, D
-      ; jr Z, Interrupcion1_Fin
-      ; pop AF      ; Restauramos la pila y confirmamos salida
-      ; pop BC
-      ; pop DE
-      ; pop HL      
-      ; jp ReinciarJuego      
+      ; ESC?
+      bit KEY_ESCAPE, D
+      jr Z, Interrupcion3_GuardaTecla
+      pop AF      ; Restauramos la pila y confirmamos salida
+      pop BC
+      pop DE
+      pop HL      
+      jp ReiniciarJuego      
 
 Interrupcion3_GuardaTecla
       ; Guardar la tecla pulsada antes de salir

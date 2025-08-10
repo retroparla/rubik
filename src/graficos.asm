@@ -264,3 +264,58 @@ PintaBloque8Mask_SiguienteLinea
    dec A
    jp NZ, PintaBloque8Mask
    ret
+
+
+   ; ***********************************************************
+; GuardaFondoPantalla: guarda A lineas completas de pixels
+; en el buffer BUFFER_PANTALLA o viceversa.
+; A: numero de lineas completas
+; HL: direccion de memoria de video de origen
+; HL tiene que estar alineada a una fila de texto (C000, C050, C0A0, C0F0...)
+; ***********************************************************
+GuardaFondoPantalla:
+      ld DE, BUFFER_PANTALLA
+GuardaFondoPantalla_Bucle:
+      ; Copia una linea completa de la pantalla
+      ld BC, 80    ; 80 bytes
+      ldir
+      ; Saltamos a la siguiente linea de pantalla
+      ld BC, #7B0  ; #800 - 80 bytes del ultimo ldir
+      add HL, BC
+      jr NC, GuardaFondoPantalla_BucleCont   
+      ld BC, #C050 ; Pasamos a la siguiente linea de texto
+      add HL, BC    
+GuardaFondoPantalla_BucleCont:        
+      ; Hemos terminado?
+      dec A
+      cp 0
+      jr NZ, GuardaFondoPantalla_Bucle
+      ret
+
+; ***********************************************************
+; RestauraFondoPantalla: vuelve a pintar el fondo guardado
+; en el buffer BUFFER_PANTALLA.
+; A: numero de lineas completas
+; HL: direccion de inicio de la memoria de video, alineada 
+; a una fila de texto (C000, C050, C0A0, C0F0...)
+; ***********************************************************
+RestauraFondoPantalla:
+      ld DE, BUFFER_PANTALLA
+RestauraFondoPantalla_Bucle:
+      ex DE, HL   ; HL->BUFFER_PANTALLA, DE->memoria de video
+      ; Copia una linea completa de la pantalla
+      ld BC, 80    ; 80 bytes
+      ldir
+      ; Saltamos a la siguiente linea de pantalla
+      ld BC, #7B0
+      ex DE, HL   ; HL->memoria de video, DE->BUFFER_PANTALLA
+      add HL, BC
+      jr NC, RestauraFondoPantalla_BucleCont   
+      ld BC, #C050 ; Pasamos a la siguiente linea de texto
+      add HL, BC    
+RestauraFondoPantalla_BucleCont:           
+      ; Hemos terminado?
+      dec A
+      cp 0
+      jr NZ, RestauraFondoPantalla_Bucle
+      ret 
